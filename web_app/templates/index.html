@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>License Plate Recognition System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header style="display: flex; justify-content: space-between; align-items: flex-start; text-align: left;">
+            <div>
+                <h1>License Plate Recognition System</h1>
+                <p class="subtitle">Advanced License Plate Detection & Tracking</p>
+                <p style="margin-top: 0.5rem; color: #818cf8;">Welcome, {{ user.username }}!</p>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                {% if user.is_admin %}
+                <a href="{{ url_for('admin') }}" class="btn" style="background: #c084fc; padding: 0.5rem 1rem; font-size: 0.9rem;">Admin Panel</a>
+                {% endif %}
+                <a href="{{ url_for('logout') }}" class="btn" style="background: rgba(255,255,255,0.1); padding: 0.5rem 1rem; font-size: 0.9rem;">Logout</a>
+            </div>
+        </header>
+
+        <div class="card" id="upload-card">
+            <div class="upload-zone" id="drop-zone">
+                <span class="upload-icon">📹</span>
+                <h3>Upload Traffic Video</h3>
+                <p>Drag and drop or click to select a file</p>
+                <input type="file" id="video-input" accept="video/*">
+            </div>
+            
+            <div class="progress-container" id="progress-container">
+                <div style="text-align: center;">
+                    <span class="loader"></span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <p class="status-text" id="status-text">Uploading video...</p>
+            </div>
+
+            <div style="text-align: center;">
+                <button class="btn" id="process-btn">Process Video</button>
+            </div>
+        </div>
+
+        <div class="result-container" id="result-container">
+            <div class="card">
+                <h3 style="margin-bottom: 1.5rem; color: #818cf8;">Processed Result</h3>
+                <video id="video-result" class="video-player" controls>
+                    Your browser does not support the video tag.
+                </video>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn" onclick="location.reload()">Process Another Video</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

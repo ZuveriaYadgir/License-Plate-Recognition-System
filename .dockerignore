@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.git/
+.gitignore
+alpr.db
+instance/alpr.db
+uploads/*
+results/*
+test_interpolated.csv
+test.csv
+out.mp4
+sample.mp4
+node_modules/
+.gemini/
+*.log

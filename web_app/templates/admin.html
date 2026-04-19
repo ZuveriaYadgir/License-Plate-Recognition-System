@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - License Plate Recognition System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .admin-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; margin-top: 2rem; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; color: var(--text-dim); }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--glass-border); }
+        th { color: var(--text-main); font-weight: 600; }
+        .badge { padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; background: var(--primary); color: white; }
+        .badge-admin { background: #c084fc; }
+        .plate-chip { display: inline-block; background: rgba(129, 140, 248, 0.1); color: var(--primary); padding: 2px 8px; border-radius: 4px; margin: 2px; font-size: 0.85rem; border: 1px solid rgba(129, 140, 248, 0.3); }
+    </style>
+</head>
+<body>
+    <div class="container" style="max-width: 1200px;">
+        <header style="display: flex; justify-content: space-between; align-items: center; text-align: left;">
+            <div>
+                <h1>Admin Dashboard</h1>
+                <p class="subtitle">System Overview and User Management</p>
+            </div>
+            <a href="{{ url_for('index') }}" class="btn">Back to App</a>
+        </header>
+
+        <div class="admin-grid">
+            <div class="card">
+                <h3>Users</h3>
+                <table>
+                    <thead>
+                        <tr><th>User Email</th><th>Role</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                        <tr>
+                            <td>{{ user.email }}</td>
+                            <td>
+                                {% if user.is_admin %}
+                                <span class="badge badge-admin">Admin</span>
+                                {% else %}
+                                <span class="badge">User</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3>Processing History & Captured Plates</h3>
+                <table>
+                    <thead>
+                        <tr><th>Date</th><th>User</th><th>Captured Plates</th><th>Result</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for record in records|reverse %}
+                        <tr>
+                            <td style="white-space: nowrap;">{{ record.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                            <td>{{ record.user.email }}</td>
+                            <td>
+                                {% if record.plates %}
+                                    {% for plate in record.plates %}
+                                        <span class="plate-chip">{{ plate.plate_number }}</span>
+                                    {% endfor %}
+                                {% else %}
+                                    <span style="color: #6366f1; opacity: 0.5;">None</span>
+                                {% endif %}
+                            </td>
+                            <td><a href="/results/{{ record.output_filename }}" style="color: var(--primary);">View Video</a></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

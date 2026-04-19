@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - License Plate Recognition System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .auth-card { max-width: 400px; margin: 100px auto; }
+        .auth-form input {
+            width: 100%; padding: 12px; margin: 10px 0;
+            background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border);
+            border-radius: 8px; color: white;
+        }
+        .flash { color: #f87171; text-align: center; margin-bottom: 1rem; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="auth-card card">
+            <h2 style="text-align: center; margin-bottom: 2rem;">Welcome Back</h2>
+            {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash">{{ messages[0] }}</div>
+            {% endif %}
+            {% endwith %}
+            <form method="POST" class="auth-form">
+                <input type="email" name="email" placeholder="Email Address" value="{{ auto_email }}" required>
+                <input type="password" name="password" placeholder="Password" value="{{ auto_password }}" required>
+                <button type="submit" class="btn" style="width: 100%;">Sign In</button>
+            </form>
+            <p style="text-align: center; margin-top: 1.5rem; color: var(--text-dim);">
+                New here? <a href="{{ url_for('register') }}" style="color: var(--primary);">Create account</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
